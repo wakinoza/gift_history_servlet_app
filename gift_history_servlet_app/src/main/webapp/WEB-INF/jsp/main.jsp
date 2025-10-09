@@ -34,9 +34,9 @@
         <span style="margin-right: 15px;">
           ${GiftItem.when} : ${GiftItem.who} 
         </span>
-        <form action="NewGift" method="post" style="display:inline-block;">
+        <form action="Main?action=returned" method="post" style="display:inline-block;">
           <input type="hidden" name="action" value="${todoItem.fileName}">
-          <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">記録を確認・変更</button>
+          <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">返礼済み</button>
         </form>
       </div>
     </c:forEach>
