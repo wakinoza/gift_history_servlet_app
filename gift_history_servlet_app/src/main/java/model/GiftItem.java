@@ -1,27 +1,26 @@
 package model;
 
 import java.io.Serializable;
-import java.time.LocalDate;
 
 /**
  * .頂き物の情報を保持するクラス
  */
 public class GiftItem implements Serializable {
   private String what;
-  private LocalDate when;
+  private String when;
   private String who;
   private String why;
   private int howMuch;
   private boolean needReturn;
   private boolean hasGaveReturn;
-  private LocalDate whenHasGaveReturn;
+  private String whenHasGaveReturn;
 
   /**
    * .コンストラクタ
    */
   public GiftItem() {}
 
-  public GiftItem(String what, LocalDate when, String who, String why, int howMuch,
+  public GiftItem(String what, String when, String who, String why, int howMuch,
       boolean needReturn) {
     this.what = what;
     this.when = when;
@@ -38,7 +37,7 @@ public class GiftItem implements Serializable {
     return this.what;
   }
 
-  public LocalDate getWhen() {
+  public String getWhen() {
     return this.when;
   }
 
@@ -62,7 +61,7 @@ public class GiftItem implements Serializable {
     return this.hasGaveReturn;
   }
 
-  public LocalDate getwhenHasGaveReturn() {
+  public String getwhenHasGaveReturn() {
     return this.whenHasGaveReturn;
   }
 
@@ -73,7 +72,7 @@ public class GiftItem implements Serializable {
     this.what = what;
   }
 
-  public void setWhen(LocalDate when) {
+  public void setWhen(String when) {
     this.when = when;
   }
 
@@ -97,7 +96,7 @@ public class GiftItem implements Serializable {
     this.hasGaveReturn = hasGaveReturn;
   }
 
-  public void setwhenHasGaveReturn(LocalDate whenHasGaveReturn) {
+  public void setwhenHasGaveReturn(String whenHasGaveReturn) {
     this.whenHasGaveReturn = whenHasGaveReturn;
   }
 }
