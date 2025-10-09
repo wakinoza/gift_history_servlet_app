@@ -13,7 +13,6 @@ public class GiftItem implements Serializable {
   private String howMuch;
   private boolean needReturn;
   private boolean hasGaveReturn;
-  private String whenHasGaveReturn;
 
   /**
    * .コンストラクタ
@@ -61,9 +60,6 @@ public class GiftItem implements Serializable {
     return this.hasGaveReturn;
   }
 
-  public String getwhenHasGaveReturn() {
-    return this.whenHasGaveReturn;
-  }
 
   /**
    * .setterメソッド
@@ -96,7 +92,4 @@ public class GiftItem implements Serializable {
     this.hasGaveReturn = hasGaveReturn;
   }
 
-  public void setwhenHasGaveReturn(String whenHasGaveReturn) {
-    this.whenHasGaveReturn = whenHasGaveReturn;
-  }
 }
