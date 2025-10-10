@@ -63,7 +63,7 @@ public class NewGift extends HttpServlet {
       needReturn = false;
     }
 
-    GiftItem gitfItem = new GiftItem(what, mouth + "月" + day, who, why, howMuch, needReturn);
+    GiftItem gitfItem = new GiftItem(what, mouth + "月" + day, who, why, hoMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(giftItem, giftItemList);
