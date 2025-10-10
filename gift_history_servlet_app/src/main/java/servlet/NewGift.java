@@ -57,6 +57,15 @@ public class NewGift extends HttpServlet {
     String howMuch = request.getParameter("howMuch");
     String needReturn = request.getParameter("needReturn");
 
+    if (what == null || when.length() == 0) {
+      what = "未回答";
+    }
+    if (when == null || when.length() == 0) {
+      when = "未回答";
+    }
+    if (who == null || who.length() == 0) {
+      who = "未回答";
+    }
     if (why == null || why.length() == 0) {
       why = "未回答";
     }

@@ -33,7 +33,7 @@ public class Main extends HttpServlet {
 
     if (giftItemList == null) {
       giftItemList = new ArrayList<>();
-      application.setAttribute("recipeList", giftItemList);
+      application.setAttribute("giftItemList", giftItemList);
     }
     HttpSession session = request.getSession();
     User loginUser = (User) session.getAttribute("loginUser");
