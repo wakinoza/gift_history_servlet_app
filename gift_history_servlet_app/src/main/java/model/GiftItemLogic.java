@@ -11,10 +11,10 @@ public class GiftItemLogic {
    * @param giftItemList GiftItemのList
    */
   public void add(GiftItem giftItem, List<GiftItem> giftItemList) {
-    if (giftItemList == null) {
-      giftItemList.add(giftItem);
-    } else {
+    if (giftItemList != null) {
       giftItemList.add(0, giftItem);
+    } else {
+      giftItemList.add(giftItem);
     }
   }
 }
