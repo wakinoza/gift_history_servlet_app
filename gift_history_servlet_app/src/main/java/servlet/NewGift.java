@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 import model.GiftItem;
+import model.GiftItemLogic;
 import model.User;
 
 /**
@@ -60,11 +61,10 @@ public class NewGift extends HttpServlet {
       needReturn = "未回答";
     }
 
-
     GiftItem gitfItem = new GiftItem(what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
-    giftItemLogic.add(giftItem, giftItemList);
+    giftItemLogic.add(gitfItem, giftItemList);
 
     application.setAttribute("giftItemList", giftItemList);
     RequestDispatcher dispatcher = request.getRequestDispatcher("Main");

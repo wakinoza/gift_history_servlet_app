@@ -5,10 +5,10 @@ import java.util.List;
 public class GiftItemLogic {
 
   /**
-   * . TodoItemインスタンスをtodoItemListに追加するメソッド
+   * . GiftItemインスタンスをgiftoItemListに追加するメソッド
    *
-   * @param todoItem TodoItemインスタンス
-   * @param todoItemList TodoItemのList
+   * @param giftoItem GiftItemインスタンス
+   * @param giftItemList GiftItemのList
    */
   public void add(GiftItem giftItem, List<GiftItem> giftItemList) {
     giftItemList.add(0, giftItem);
