@@ -50,20 +50,18 @@ public class NewGift extends HttpServlet {
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
 
     String what = request.getParameter("what");
-    String mouth = request.getParameter("mouth");
-    String day = request.getParameter("day");
+    String when = request.getParameter("when");
     String who = request.getParameter("who");
     String why = request.getParameter("why");
     String howMuch = request.getParameter("howMuch");
-    String needReturnString = request.getParameter("needReturn");
-    boolean needReturn;
-    if ("true".equals(needReturnString)) {
-      needReturn = true;
-    } else if ("false".equals(needReturnString)) {
-      needReturn = false;
+    String needReturn = request.getParameter("needReturn");
+
+    if (needReturn == null) {
+      needReturn = "未回答";
     }
 
-    GiftItem gitfItem = new GiftItem(what, mouth + "月" + day, who, why, hoMuch, needReturn);
+
+    GiftItem gitfItem = new GiftItem(what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(giftItem, giftItemList);

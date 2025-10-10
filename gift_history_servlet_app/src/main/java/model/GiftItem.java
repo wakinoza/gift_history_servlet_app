@@ -11,7 +11,7 @@ public class GiftItem implements Serializable {
   private String who;
   private String why;
   private String howMuch;
-  private boolean needReturn;
+  private String needReturn;
   private boolean hasGaveReturn;
 
   /**
@@ -20,7 +20,7 @@ public class GiftItem implements Serializable {
   public GiftItem() {}
 
   public GiftItem(String what, String when, String who, String why, String howMuch,
-      boolean needReturn) {
+      String needReturn) {
     this.what = what;
     this.when = when;
     this.who = who;
@@ -52,7 +52,7 @@ public class GiftItem implements Serializable {
     return this.howMuch;
   }
 
-  public boolean getNeedReturn() {
+  public String getNeedReturn() {
     return this.needReturn;
   }
 
@@ -84,7 +84,7 @@ public class GiftItem implements Serializable {
     this.howMuch = howMuch;
   }
 
-  public void setNeedReturn(boolean needReturn) {
+  public void setNeedReturn(String needReturn) {
     this.needReturn = needReturn;
   }
 
