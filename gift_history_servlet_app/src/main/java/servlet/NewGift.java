@@ -51,7 +51,7 @@ public class NewGift extends HttpServlet {
     request.setCharacterEncoding("UTF-8");
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
-    
+
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
     LocalDateTime now = LocalDateTime.now();
     String id = formatter.format(now);
@@ -82,7 +82,7 @@ public class NewGift extends HttpServlet {
       needReturn = "未回答";
     }
 
-    GiftItem gitfItem = new GiftItem(id、what, when, who, why, howMuch, needReturn);
+    GiftItem gitfItem = new GiftItem(id, what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(gitfItem, giftItemList);
