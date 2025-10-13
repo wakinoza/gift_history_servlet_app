@@ -15,6 +15,8 @@
 <a href="Logout">ログアウトする</a>
 </p>
 <br>
+<a href="Main">メイン画面に戻る</a>
+<br>
 <h2>記録したい頂き物の情報を入力してください</h2>
  <form action="NewGift" method= "post">
    <p>いただいた品物 :<input type="text" name="what"　required></p>
