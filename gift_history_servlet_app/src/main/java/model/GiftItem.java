@@ -6,6 +6,7 @@ import java.io.Serializable;
  * .頂き物の情報を保持するクラス
  */
 public class GiftItem implements Serializable {
+  private String giftID;
   private String what;
   private String when;
   private String who;
@@ -19,8 +20,9 @@ public class GiftItem implements Serializable {
    */
   public GiftItem() {}
 
-  public GiftItem(String what, String when, String who, String why, String howMuch,
+  public GiftItem(String giftID, String what, String when, String who, String why, String howMuch,
       String needReturn) {
+    this.giftID = giftID;
     this.what = what;
     this.when = when;
     this.who = who;
@@ -32,6 +34,10 @@ public class GiftItem implements Serializable {
   /**
    * .getterメソッド
    */
+  public String getGiftID() {
+    return this.giftID;
+  }
+
   public String getWhat() {
     return this.what;
   }
@@ -64,6 +70,10 @@ public class GiftItem implements Serializable {
   /**
    * .setterメソッド
    */
+  public void setGiftID(String giftID) {
+    this.giftID = giftID;
+  }
+
   public void setWhat(String what) {
     this.what = what;
   }
