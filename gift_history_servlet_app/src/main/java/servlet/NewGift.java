@@ -9,6 +9,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import model.GiftItem;
 import model.GiftItemLogic;
@@ -49,6 +51,10 @@ public class NewGift extends HttpServlet {
     request.setCharacterEncoding("UTF-8");
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
+    
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+    LocalDateTime now = LocalDateTime.now();
+    String giftID = formatter.format(now);
 
     String what = request.getParameter("what");
     String when = request.getParameter("when");
@@ -76,7 +82,7 @@ public class NewGift extends HttpServlet {
       needReturn = "未回答";
     }
 
-    GiftItem gitfItem = new GiftItem(what, when, who, why, howMuch, needReturn);
+    GiftItem gitfItem = new GiftItem(giftID、what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(gitfItem, giftItemList);
