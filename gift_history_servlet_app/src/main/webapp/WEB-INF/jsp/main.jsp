@@ -11,7 +11,7 @@
    <h2　style="margin: 0;">頂き物一覧</h2>
 </div>
 <c:choose>
-  <c:when test="${empty todoItemList}">
+  <c:when test="${empty giftItemList}">
    <p>頂き物の記録はありません</p>
   </c:when>
   
