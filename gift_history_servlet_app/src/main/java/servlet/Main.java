@@ -1,18 +1,15 @@
 package servlet;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import model.GiftItem;
-import model.User;
 
 /**
  * Servlet implementation class Main
@@ -35,16 +32,8 @@ public class Main extends HttpServlet {
       giftItemList = new ArrayList<>();
       application.setAttribute("giftItemList", giftItemList);
     }
-    HttpSession session = request.getSession();
-    User loginUser = (User) session.getAttribute("loginUser");
 
-    if (loginUser == null) {
-      response.sendRedirect("index.jsp");
-
-    } else {
-      RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/main.jsp");
-      dispatcher.forward(request, response);
-    }
+    request.getRequestDispatcher("WEB-INF/jsp/main.jsp").forward(request, response);
 
   }
 

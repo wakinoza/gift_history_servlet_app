@@ -7,14 +7,12 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import model.GiftItem;
 import model.GiftItemLogic;
-import model.User;
 
 /**
  * Servlet implementation class NewGift
@@ -29,16 +27,7 @@ public class NewGift extends HttpServlet {
   protected void doGet(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException {
 
-    HttpSession session = request.getSession();
-    User loginUser = (User) session.getAttribute("loginUser");
-
-    if (loginUser == null) {
-      response.sendRedirect("index.jsp");
-
-    } else {
-      RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/newGift.jsp");
-      dispatcher.forward(request, response);
-    }
+    request.getRequestDispatcher("WEB-INF/jsp/newGift.jsp").forward(request, response);
   }
 
   /**
