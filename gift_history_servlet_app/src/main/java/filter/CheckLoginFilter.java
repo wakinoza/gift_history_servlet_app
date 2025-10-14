@@ -13,7 +13,7 @@ import model.User;
 /**
  * Servlet Filter implementation class CheckLogin
  */
-@WebFilter("/*")
+@WebFilter("/Main, /NewGift, /ViewGifts")
 public class CheckLoginFilter extends HttpFilter {
 
   /**
