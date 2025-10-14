@@ -17,4 +17,15 @@ public class GiftItemLogic {
       giftItemList.add(giftItem);
     }
   }
+
+  public GiftItem getGiftItem(String id, List<GiftItem> giftItemList) {
+    for (GiftItem giftItem : giftItemList) {
+      if (giftItem.getId().equals(id)) {
+        return giftItem;
+      } else {
+        // TODO 例外をスローする
+      }
+    }
+
+  }
 }
