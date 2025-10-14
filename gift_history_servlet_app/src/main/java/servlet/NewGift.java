@@ -48,7 +48,6 @@ public class NewGift extends HttpServlet {
   protected void doPost(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException {
 
-    request.setCharacterEncoding("UTF-8");
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
 
