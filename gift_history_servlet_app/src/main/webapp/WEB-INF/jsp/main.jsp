@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<jsp:innclude page="header.jsp" />
+<jsp:include page="header.jsp" />
 
 <form action="NewGift">
   <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">頂き物の新規記録</button>
