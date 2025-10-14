@@ -15,6 +15,7 @@ public class GiftItemLogic {
       giftItemList.add(0, giftItem);
     } else {
       giftItemList.add(giftItem);
+      // TODO 対応方法を調べる
     }
   }
 
