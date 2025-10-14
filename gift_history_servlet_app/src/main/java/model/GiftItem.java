@@ -13,7 +13,7 @@ public class GiftItem implements Serializable {
   private String why;
   private String howMuch;
   private String needReturn;
-  private boolean hasGaveReturn = false;
+  private String hasGaveReturn = "未回答";
 
   /**
    * .コンストラクタ
@@ -62,7 +62,7 @@ public class GiftItem implements Serializable {
     return this.needReturn;
   }
 
-  public boolean gethasGaveReturn() {
+  public String gethasGaveReturn() {
     return this.hasGaveReturn;
   }
 
@@ -98,7 +98,7 @@ public class GiftItem implements Serializable {
     this.needReturn = needReturn;
   }
 
-  public void sethasGaveReturn(boolean hasGaveReturn) {
+  public void sethasGaveReturn( hasGaveReturn) {
     this.hasGaveReturn = hasGaveReturn;
   }
 
