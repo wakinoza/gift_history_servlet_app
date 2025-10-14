@@ -1,6 +1,5 @@
 package servlet;
 
-import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -51,33 +50,13 @@ public class NewGift extends HttpServlet {
     String howMuch = request.getParameter("howMuch");
     String needReturn = request.getParameter("needReturn");
 
-    if (what == null || when.length() == 0) {
-      what = "未回答";
-    }
-    if (when == null || when.length() == 0) {
-      when = "未回答";
-    }
-    if (who == null || who.length() == 0) {
-      who = "未回答";
-    }
-    if (why == null || why.length() == 0) {
-      why = "未回答";
-    }
-    if (howMuch == null || howMuch.length() == 0) {
-      howMuch = "未回答";
-    }
-    if (needReturn == null) {
-      needReturn = "未回答";
-    }
-
     GiftItem gitfItem = new GiftItem(id, what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(gitfItem, giftItemList);
 
     application.setAttribute("giftItemList", giftItemList);
-    RequestDispatcher dispatcher = request.getRequestDispatcher("Main");
-    dispatcher.forward(request, response);
+    request.getRequestDispatcher("Main").forward(request, response);
   }
 
 }
