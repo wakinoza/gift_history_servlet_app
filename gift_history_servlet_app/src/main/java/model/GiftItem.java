@@ -98,7 +98,7 @@ public class GiftItem implements Serializable {
     this.needReturn = needReturn;
   }
 
-  public void sethasGaveReturn( hasGaveReturn) {
+  public void sethasGaveReturn(String hasGaveReturn) {
     this.hasGaveReturn = hasGaveReturn;
   }
 
