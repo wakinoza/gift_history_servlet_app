@@ -13,6 +13,14 @@
 <p>おおよその値段：${currentGiftItem.howMuch}</p>
 <p>返礼が必要か：${currentGiftItem.needReturn}</p>
 <p>返礼をしたかどうか：${currentGiftItem.hasGaveReturn}</p>
+<form action="ViewGiftDetail?action=returned" method="post" style="display:inline-block;">
+  <input type="hidden" name="id" value="${GiftItem.id}">
+  <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">返礼済み</button>
+</form>
+<form action="ViewGiftDetail?action=remove" method="post" style="display:inline-block;">
+  <input type="hidden" name="id" value="${GiftItem.id}">
+  <button type="submit" style="background:orange; border:none; border-radius:5px; cursor:pointer; padding:5px;">記録を削除</button>
+</form> 
 </div>
 <br>
 <a href="Main">メイン画面に戻る</a>

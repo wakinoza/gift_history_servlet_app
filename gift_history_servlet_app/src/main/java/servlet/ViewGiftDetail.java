@@ -18,24 +18,35 @@ import model.GiftItemLogic;
 public class ViewGiftDetail extends HttpServlet {
   private static final long serialVersionUID = 1L;
 
+  protected void doGet(HttpServletRequest request, HttpServletResponse response)
+      throws ServletException, IOException {
+
+    request.getRequestDispatcher("WEB-INF/jsp/viewGiftDetail.jsp").forward(request, response);
+
+  }
+
+
   /**
    * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
    */
   @SuppressWarnings("unchecked")
   protected void doPost(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException {
+
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
-
     String id = request.getParameter("id");
-
+    String action = request.getParameter("action");
     GiftItemLogic giftItemLogic = new GiftItemLogic();
-    GiftItem currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
 
-    application.setAttribute("currentGiftItem", currentGiftItem);
-    request.getRequestDispatcher("WEB-INF/jsp/viewGiftDetail.jsp").forward(request, response);
+    if ("returned".equals(action)) {
+      giftItemLogic.returned(id, giftItemList);
+    } else if ("remove".equals(action)) {
+      giftItemLogic.remove(id, giftItemList);
+    }
 
-
+    application.setAttribute("giftItemList", giftItemList);
+    request.getRequestDispatcher("Main").forward(request, response);
   }
 
 }

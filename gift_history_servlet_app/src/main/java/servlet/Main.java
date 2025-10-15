@@ -53,7 +53,7 @@ public class Main extends HttpServlet {
     GiftItem currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
 
     application.setAttribute("currentGiftItem", currentGiftItem);
-    request.getRequestDispatcher("WEB-INF/jsp/viewGiftDetail.jsp").forward(request, response);
+    request.getRequestDispatcher("ViewGiftDetail").forward(request, response);
 
   }
 

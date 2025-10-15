@@ -27,6 +27,15 @@ public class GiftItemLogic {
         // TODO 例外をスローする
       }
     }
+  }
 
+  public void returned(String id, List<GiftItem> giftItemList) {
+    GiftItem currentGiftItem = getGiftItem(id, giftItemList);
+    currentGiftItem.sethasGaveReturn("返礼済み");
+  }
+
+  public void remove(String id, List<GiftItem> giftItemList) {
+    GiftItem currentGiftItem = getGiftItem(id, giftItemList);
+    giftItemList.remove(giftItemList.indexOf(currentGiftItem));
   }
 }

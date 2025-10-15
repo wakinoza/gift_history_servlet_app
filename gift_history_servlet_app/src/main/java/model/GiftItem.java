@@ -13,7 +13,7 @@ public class GiftItem implements Serializable {
   private String why;
   private String howMuch;
   private String needReturn;
-  private String hasGaveReturn = "未回答";
+  private String hasGaveReturn = "未返礼";
 
   /**
    * .コンストラクタ
