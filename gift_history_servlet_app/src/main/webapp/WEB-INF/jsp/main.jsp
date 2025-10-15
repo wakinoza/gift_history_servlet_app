@@ -24,6 +24,7 @@
         <form action="Main" method="post" style="display:inline-block;">
           <input type="hidden" name="id" value="${GiftItem.id}">
           <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
+        </form>  
       </div>
     </c:forEach>
   </c:otherwise>
