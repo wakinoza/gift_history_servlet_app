@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import model.GiftItem;
 import model.GiftItemLogic;
 
@@ -50,11 +51,19 @@ public class Main extends HttpServlet {
     String id = request.getParameter("id");
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
-    GiftItem currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
+    GiftItem currentGiftItem;
 
-    application.setAttribute("currentGiftItem", currentGiftItem);
-    request.getRequestDispatcher("ViewGiftDetail").forward(request, response);
+    try {
+      currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
+      application.setAttribute("currentGiftItem", currentGiftItem);
+      request.getRequestDispatcher("ViewGiftDetail").forward(request, response);
 
+    } catch (NoSuchElementException e) {
+      String errorMsg = "処理中にエラーが発生しました：" + e.getMessage();
+      request.setAttribute("errorMsg", errorMsg);
+      e.printStackTrace();
+      request.getRequestDispatcher("/WEB-INF/jsp/error.jsp").forward(request, response);
+    }
   }
 
 
