@@ -2,10 +2,8 @@
     pageEncoding="UTF-8"%>
 <jsp:include page="header.jsp" />
 
-<a href="Main">メイン画面に戻る</a>
-<br>
 <div style="margin: 5px; background-color:#1760a0; color:white; padding-left: 10px;">
-   <h2　style="margin: 0;">頂き物詳細</h2>
+   <h2　style="margin: 0;">頂き物の詳細</h2>
 </div>
 <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
 <p>いただいた日付：${currentGiftItem.when}</p>
@@ -16,5 +14,7 @@
 <p>返礼が必要か：${currentGiftItem.needReturn}</p>
 <p>返礼をしたかどうか：${currentGiftItem.hasGaveReturn}</p>
 </div>
+<br>
+<a href="Main">メイン画面に戻る</a>
 </body>
 </html>
