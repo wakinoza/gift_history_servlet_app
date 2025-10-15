@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import model.GiftItem;
+import model.GiftItemLogic;
 
 /**
  * Servlet implementation class Main
@@ -43,6 +44,16 @@ public class Main extends HttpServlet {
   @SuppressWarnings("unchecked")
   protected void doPost(HttpServletRequest request, HttpServletResponse response)
       throws ServletException, IOException {
+    ServletContext application = this.getServletContext();
+    List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
+
+    String id = request.getParameter("id");
+
+    GiftItemLogic giftItemLogic = new GiftItemLogic();
+    GiftItem currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
+
+    application.setAttribute("currentGiftItem", currentGiftItem);
+    request.getRequestDispatcher("WEB-INF/jsp/viewGiftDetail.jsp").forward(request, response);
 
   }
 

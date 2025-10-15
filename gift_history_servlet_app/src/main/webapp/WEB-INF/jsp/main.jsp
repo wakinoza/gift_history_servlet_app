@@ -21,10 +21,9 @@
         <span style="margin-right: 15px;">
          <p>日付： ${GiftItem.when} 、 誰から：${GiftItem.who} <p>
         </span>
-        <form action="" method="post" style="display:inline-block;">
-          <input type="hidden" name="fileName" value="${todoItem.fileName}">
+        <form action="Main" method="post" style="display:inline-block;">
+          <input type="hidden" name="id" value="${GiftItem.id}">
           <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
-        </form>
       </div>
     </c:forEach>
   </c:otherwise>
