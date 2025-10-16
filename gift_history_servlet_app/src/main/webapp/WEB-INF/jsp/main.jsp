@@ -13,21 +13,23 @@
 </div>
 <c:choose>
   <c:when test="${empty giftItemList}">
-   <p>頂き物の記録はありません</p>
+    <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+      <p>頂き物の記録はありません</p>
+    </div>
   </c:when>
   
   <c:otherwise>
-    <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
-       <c:forEach var="gift" items="${giftItemList}">
+    <c:forEach var="gift" items="${giftItemList}">
+       <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;　display: flex; align-items: center;">
          <span style="margin-right: 15px;">
-           <p>${gift.when}に ${gift.who}さんより 「${gift.what}」をいただく 返礼 : ${gift.needReturn}<p>
+           ${gift.when}に ${gift.who}さんより 「${gift.what}」 返礼 : ${gift.needReturn}
          </span>
          <form action="Main" method="post" style="display:inline-block;">
            <input type="hidden" name="id" value="${gift.id}">
            <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
          </form>  
-       </c:forEach>
-     </div>
+       </div>
+     </c:forEach>
   </c:otherwise>
 </c:choose>
 </body>
