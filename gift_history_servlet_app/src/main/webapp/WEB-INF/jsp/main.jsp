@@ -17,17 +17,17 @@
   </c:when>
   
   <c:otherwise>
-    <c:forEach var="gift" items="${giftItemList}">
-      <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
-        <span style="margin-right: 15px;">
-          <p>日付： ${gift.when}  誰から：${gift.who} <p>
-          <form action="Main" method="post" style="display:inline-block;">
-            <input type="hidden" name="id" value="${gift.id}">
-            <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
-          </form>  
-        </span>
-      </div>
-    </c:forEach>
+    <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+       <c:forEach var="gift" items="${giftItemList}">
+         <span style="margin-right: 15px;">
+           <p>${gift.when}に ${gift.who}さんより 「${gift.what}」をいただく 返礼 : ${gift.needReturn}<p>
+         </span>
+         <form action="Main" method="post" style="display:inline-block;">
+           <input type="hidden" name="id" value="${gift.id}">
+           <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
+         </form>  
+       </c:forEach>
+     </div>
   </c:otherwise>
 </c:choose>
 </body>

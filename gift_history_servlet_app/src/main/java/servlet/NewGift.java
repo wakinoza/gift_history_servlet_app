@@ -39,6 +39,11 @@ public class NewGift extends HttpServlet {
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
 
+    if (giftItemList == null) {
+      giftItemList = new java.util.ArrayList<>();
+      application.setAttribute("giftItemList", giftItemList);
+    }
+
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
     LocalDateTime now = LocalDateTime.now();
     String id = formatter.format(now);
@@ -50,13 +55,32 @@ public class NewGift extends HttpServlet {
     String howMuch = request.getParameter("howMuch");
     String needReturn = request.getParameter("needReturn");
 
+    if (what == null || what.length() == 0) {
+      what = "未回答";
+    }
+    if (when == null || when.length() == 0) {
+      when = "未回答";
+    }
+    if (who == null || who.length() == 0) {
+      who = "未回答";
+    }
+    if (why == null || why.length() == 0) {
+      why = "未回答";
+    }
+    if (howMuch == null || howMuch.length() == 0) {
+      howMuch = "未回答";
+    }
+    if (needReturn == null || needReturn.length() == 0) {
+      needReturn = "未回答";
+    }
+
     GiftItem gitfItem = new GiftItem(id, what, when, who, why, howMuch, needReturn);
 
     GiftItemLogic giftItemLogic = new GiftItemLogic();
     giftItemLogic.add(gitfItem, giftItemList);
 
     application.setAttribute("giftItemList", giftItemList);
-    request.getRequestDispatcher("Main").forward(request, response);
+    response.sendRedirect("Main");
   }
 
 }

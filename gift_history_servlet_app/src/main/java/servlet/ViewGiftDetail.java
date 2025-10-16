@@ -36,6 +36,11 @@ public class ViewGiftDetail extends HttpServlet {
 
     ServletContext application = this.getServletContext();
     List<GiftItem> giftItemList = (List<GiftItem>) application.getAttribute("giftItemList");
+    if (giftItemList == null) {
+      giftItemList = new java.util.ArrayList<>();
+      application.setAttribute("giftItemList", giftItemList);
+    }
+
     String id = request.getParameter("id");
     String action = request.getParameter("action");
     GiftItemLogic giftItemLogic = new GiftItemLogic();
