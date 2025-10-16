@@ -54,7 +54,7 @@ public class GiftItem implements Serializable {
     return this.why;
   }
 
-  public String setHowMuch() {
+  public String getHowMuch() {
     return this.howMuch;
   }
 
