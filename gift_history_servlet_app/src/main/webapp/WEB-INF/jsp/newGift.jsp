@@ -13,8 +13,8 @@
    <p>おおよその値段  : <input type="text" name="howMuch">円ほど</p>
    <p>
    返礼が必要か   :
-   <input type="checkbox" name="needReturn" value="必要">必要
-   <input type="checkbox" name="needReturn" value="不要">必要ではない
+   <input type="radio" name="needReturn" value="必要">必要
+   <input type="radio" name="needReturn" value="不要">必要ではない
    </p>
    <input type="submit" value="頂物の情報を記録">
  </form>
