@@ -1,9 +1,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:include page="header.jsp" />
 
 <form action="NewGift">
-  <button type="submit" style="background:orange; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">頂き物の新規記録</button>
+  <button type="submit" style="background:orange; border:none; border-radius:5px; cursor:pointer; padding:5px;">頂き物の新規記録</button>
 </form>
 <br>
 
@@ -16,15 +17,15 @@
   </c:when>
   
   <c:otherwise>
-    <c:forEach var="GiftItem" items="${giftItemList}">
+    <c:forEach var="gift" items="${giftItemList}">
       <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
         <span style="margin-right: 15px;">
-         <p>日付： ${GiftItem.when} 、 誰から：${GiftItem.who} <p>
+          <p>日付： ${gift.when}  誰から：${gift.who} <p>
+          <form action="Main" method="post" style="display:inline-block;">
+            <input type="hidden" name="id" value="${gift.id}">
+            <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
+          </form>  
         </span>
-        <form action="Main" method="post" style="display:inline-block;">
-          <input type="hidden" name="id" value="${GiftItem.id}">
-          <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">詳細確認</button>
-        </form>  
       </div>
     </c:forEach>
   </c:otherwise>

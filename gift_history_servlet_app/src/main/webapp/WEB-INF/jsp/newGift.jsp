@@ -6,11 +6,11 @@
 <br>
 <h2>記録したい頂き物の情報を入力してください</h2>
  <form action="NewGift" method= "post">
-   <p>いただいた品物 :<input type="text" name="what" value ="未回答"></p>
-   <p>いただい日付   :<input type="date" name="when" min="2020-01-01" max="2030-12-31"value ="未回答"></p> 
-   <p>贈り主        :<input type="text" name="who"　value ="未回答">さん</p>
-   <p>贈られた理由   :<input type="text" name="why" value ="未回答"></p>
-   <p>おおよその値段  :<input type="text" name="howMuch" value ="未回答">円ほど</p>
+   <p>いただいた品物 : <input type="text" name="what"></p>
+   <p>いただい日付   : <input type="date" name="when" min="2020-01-01" max="2030-12-31"></p> 
+   <p>贈り主        : <input type="text" name="who">さん</p>
+   <p>贈られた理由   : <input type="text" name="why"></p>
+   <p>おおよその値段  : <input type="text" name="howMuch">円ほど</p>
    <p>
    返礼が必要か   :
    <input type="checkbox" name="needReturn" value="必要">必要
