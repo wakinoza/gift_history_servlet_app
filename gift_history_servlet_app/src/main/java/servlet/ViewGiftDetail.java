@@ -52,7 +52,7 @@ public class ViewGiftDetail extends HttpServlet {
         giftItemLogic.remove(id, giftItemList);
       }
       application.setAttribute("giftItemList", giftItemList);
-      request.getRequestDispatcher("Main").forward(request, response);
+      response.sendRedirect("Main");
 
     } catch (NoSuchElementException e) {
       String errorMsg = "処理中にエラーが発生しました：" + e.getMessage();

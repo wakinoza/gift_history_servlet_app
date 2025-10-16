@@ -56,7 +56,7 @@ public class Main extends HttpServlet {
     try {
       currentGiftItem = giftItemLogic.getGiftItem(id, giftItemList);
       application.setAttribute("currentGiftItem", currentGiftItem);
-      request.getRequestDispatcher("ViewGiftDetail").forward(request, response);
+      response.sendRedirect("ViewGiftDetail");
 
     } catch (NoSuchElementException e) {
       String errorMsg = "処理中にエラーが発生しました：" + e.getMessage();
