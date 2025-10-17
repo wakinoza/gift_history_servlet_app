@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 
 /**
- * . ログアウト処理を司るサーブレットクラス
+ * ログアウト処理を司るサーブレットクラス.
  */
 @WebServlet("/Logout")
 public class Logout extends HttpServlet {

@@ -11,13 +11,13 @@ import java.io.IOException;
 import model.User;
 
 /**
- * Servlet Filter implementation class CheckLogin
+ * ログイン状態かを確認するフィルタークラス.
  */
 @WebFilter("/Main, /NewGift, /ViewGifts")
 public class CheckLoginFilter extends HttpFilter {
 
   /**
-   * @see Filter#doFilter(HttpServletRequest, HttpServletResponse, FilterChain)
+   * doFilterメソッド.
    */
   public void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws IOException, ServletException {

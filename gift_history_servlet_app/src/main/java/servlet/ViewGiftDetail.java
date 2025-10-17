@@ -13,7 +13,7 @@ import model.GiftItem;
 import model.GiftItemLogic;
 
 /**
- * Servlet implementation class ViewGiftDetail
+ * 頂き物の詳細情報を参照のサーブレット.
  */
 @WebServlet("/ViewGiftDetail")
 public class ViewGiftDetail extends HttpServlet {
@@ -28,7 +28,7 @@ public class ViewGiftDetail extends HttpServlet {
 
 
   /**
-   * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
+   * doPostメソッド.
    */
   @SuppressWarnings("unchecked")
   protected void doPost(HttpServletRequest request, HttpServletResponse response)

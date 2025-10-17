@@ -14,7 +14,7 @@ import model.GiftItem;
 import model.GiftItemLogic;
 
 /**
- * Servlet implementation class Main
+ * メイン画面の処理を行うサーブレットクラス.
  */
 @WebServlet("/Main")
 public class Main extends HttpServlet {

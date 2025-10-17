@@ -13,7 +13,7 @@ import model.User;
 
 
 /**
- * . ログイン処理するサーブレットクラス
+ * ログイン処理するサーブレットクラス.
  */
 @WebServlet("/Login")
 public class Login extends HttpServlet {

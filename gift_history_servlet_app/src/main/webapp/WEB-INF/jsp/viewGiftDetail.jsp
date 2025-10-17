@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <jsp:include page="header.jsp" />
 
 <div style="margin: 5px; background-color:#1760a0; color:white; padding-left: 10px;">
@@ -12,11 +13,16 @@
 <p>贈られた理由：${currentGiftItem.why}</p>
 <p>おおよその値段：${currentGiftItem.howMuch}円ほど</p>
 <p>返礼が必要か：${currentGiftItem.needReturn}</p>
+<c:if test="${currentGiftItem.needReturn == '必要'}">
 <p>返礼をしたかどうか：${currentGiftItem.hasGaveReturn}</p>
-<form action="ViewGiftDetail?action=returned" method="post" style="display:inline-block;">
-  <input type="hidden" name="id" value="${currentGiftItem.id}">
-  <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">返礼済み</button>
-</form>
+</c:if>
+<br>
+<c:if test="${currentGiftItem.needReturn == '必要' && currentGiftItem.hasGaveReturn == '未返礼'}">
+  <form action="ViewGiftDetail?action=returned" method="post" style="display:inline-block;">
+    <input type="hidden" name="id" value="${currentGiftItem.id}">
+    <button type="submit" style="background:blue; border:none; border-radius:5px; color:white; cursor:pointer; padding:5px;">返礼済み</button>
+  </form>
+</c:if>
 <form action="ViewGiftDetail?action=remove" method="post" style="display:inline-block;">
   <input type="hidden" name="id" value="${currentGiftItem.id}">
   <button type="submit" style="background:orange; border:none; border-radius:5px; cursor:pointer; padding:5px;">記録を削除</button>

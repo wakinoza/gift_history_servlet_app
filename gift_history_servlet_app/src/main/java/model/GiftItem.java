@@ -3,7 +3,7 @@ package model;
 import java.io.Serializable;
 
 /**
- * .頂き物の情報を保持するクラス
+ * 頂き物の情報を保持するクラス.
  */
 public class GiftItem implements Serializable {
   private String id;
@@ -16,10 +16,21 @@ public class GiftItem implements Serializable {
   private String hasGaveReturn = "未返礼";
 
   /**
-   * .コンストラクタ
+   * コンストラクタ.
    */
   public GiftItem() {}
 
+  /**
+   * コンストラクタ.
+   *
+   * @param id ID
+   * @param what 頂いたもの
+   * @param when 頂いた日
+   * @param who 贈り主
+   * @param why 贈られた理由
+   * @param howMuch いくらぐらい
+   * @param needReturn 返礼が必要か
+   */
   public GiftItem(String id, String what, String when, String who, String why, String howMuch,
       String needReturn) {
     this.id = id;
@@ -32,7 +43,7 @@ public class GiftItem implements Serializable {
   }
 
   /**
-   * .getterメソッド
+   * getterメソッド.
    */
   public String getId() {
     return this.id;
@@ -68,7 +79,7 @@ public class GiftItem implements Serializable {
 
 
   /**
-   * .setterメソッド
+   * setterメソッド.
    */
   public void setId(String id) {
     this.id = id;

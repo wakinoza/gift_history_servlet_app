@@ -9,13 +9,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * Servlet Filter implementation class SetEncodingFilter
+ * エンコーディングを行うフィルタークラス.
  */
 @WebFilter("/*")
 public class SetEncodingFilter extends HttpFilter {
 
   /**
-   * @see Filter#doFilter(HttpServletRequest, HttpServletResponse, FilterChain)
+   * doFilterメソッド.
    */
   public void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
       throws IOException, ServletException {

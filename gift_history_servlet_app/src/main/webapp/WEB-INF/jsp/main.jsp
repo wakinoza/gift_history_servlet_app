@@ -23,7 +23,7 @@
        <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;　display: flex; align-items: center;">
          <span style="margin-right: 15px;">
          <c:choose>
-           <c:when tes=&{gift.needReturn == 必要>
+           <c:when test="${gift.needReturn == '必要'}">
              ${gift.when} に ${gift.who}さんより 「${gift.what}」 【返礼】 ${gift.needReturn} : ${gift.hasGaveReturn}
            </c:when>
            <c:otherwise>

@@ -3,27 +3,33 @@ package model;
 import java.io.Serializable;
 
 /**
- * . ユーザー情報を保持するクラス
+ * ユーザー情報を保持するクラス.
  */
 public class User implements Serializable {
-  /** . ユーザー名 */
+  /** ユーザー名. */
   private String name;
 
-  /** . パスワード */
+  /** パスワード. */
   private String pass;
 
   /**
-   * . コンストラクタ
+   * コンストラクタ.
    */
   public User() {}
 
+  /**
+   * コンストラクタ.
+   *
+   * @param name ユーザー名
+   * @param pass パスワード
+   */
   public User(String name, String pass) {
     this.name = name;
     this.pass = pass;
   }
 
   /**
-   * . getterメソッド
+   * getterメソッド.
    */
   public String getName() {
     return this.name;
