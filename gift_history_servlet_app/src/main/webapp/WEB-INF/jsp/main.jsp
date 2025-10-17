@@ -22,7 +22,7 @@
     <c:forEach var="gift" items="${giftItemList}">
        <div style="margin: 5px; border-bottom: 1px solid #ccc; padding-bottom: 5px;　display: flex; align-items: center;">
          <span style="margin-right: 15px;">
-           ${gift.when}に ${gift.who}さんより 「${gift.what}」 返礼 : ${gift.needReturn}
+           ${gift.when}に ${gift.who}さんより 「${gift.what}」 【返礼】 ${gift.needReturn} : ${gift.hasGaveReturn}
          </span>
          <form action="Main" method="post" style="display:inline-block;">
            <input type="hidden" name="id" value="${gift.id}">
